@@ -128,13 +128,15 @@
 
 /* Favicon spacing and smart text truncation */
 #PersonalToolbar .bookmark-item > .toolbarbutton-icon {
-  margin-inline-end: var(--uc-space-6) !important;
+  margin-inline-end: var(--uc-bm-icon-gap) !important;
+  transition: margin-inline-end var(--uc-duration-fast) var(--uc-ease-standard) !important;
 }
 
 #PersonalToolbar .bookmark-item > .toolbarbutton-text {
   max-width: var(--uc-bm-text-max-width) !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
+  transition: max-width var(--uc-duration-fast) var(--uc-ease-standard) !important;
 }
 
 /* Modern vertical dividers */
