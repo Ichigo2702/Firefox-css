@@ -128,6 +128,8 @@
 
 /* Favicon spacing and smart text truncation */
 #PersonalToolbar .bookmark-item > .toolbarbutton-icon {
+  width: var(--uc-bm-icon-size) !important;
+  height: var(--uc-bm-icon-size) !important;
   margin-inline-end: var(--uc-bm-icon-gap) !important;
   transition: margin-inline-end var(--uc-duration-fast) var(--uc-ease-standard) !important;
 }
@@ -188,9 +190,35 @@
   transition: background-color var(--uc-duration-micro) var(--uc-ease-standard) !important;
 }
 
-#PlacesToolbarItems menupopup .bookmark-item:is(:hover, [_moz-menuactive="true"]),
-#BMB_bookmarksPopup .bookmark-item:is(:hover, [_moz-menuactive="true"]) {
+#PlacesToolbarItems menupopup .bookmark-item:hover,
+#BMB_bookmarksPopup .bookmark-item:hover {
   background-color: var(--uc-hover-bg) !important;
+}
+
+#PlacesToolbarItems menupopup .bookmark-item[_moz-menuactive="true"],
+#BMB_bookmarksPopup .bookmark-item[_moz-menuactive="true"] {
+  background-color: var(--uc-hover-bg-strong) !important;
+}
+
+/* Icon sizing and alignment in folder dropdown menus */
+#PlacesToolbarItems menupopup .bookmark-item .menu-iconic-icon,
+#BMB_bookmarksPopup .bookmark-item .menu-iconic-icon {
+  width: var(--uc-bm-icon-size) !important;
+  height: var(--uc-bm-icon-size) !important;
+}
+
+/* Smart text truncation for popup bookmark labels */
+#PlacesToolbarItems menupopup .bookmark-item > .menu-iconic-text,
+#BMB_bookmarksPopup .bookmark-item > .menu-iconic-text {
+  max-width: var(--uc-bm-popup-text-max-width) !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* Nested popup arrowscrollbox uniform padding */
+#PlacesToolbarItems menupopup menupopup .menupopup-arrowscrollbox {
+  padding: var(--uc-space-4) !important;
 }
 
 /* Icon breathing room in folder dropdown menus */
