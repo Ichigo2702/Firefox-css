@@ -102,6 +102,9 @@
    Animated star when bookmarking a page.
    Already defined keyframe in variables.css, applied in menus.css.
    This ensures the star icon itself has proper styling.
+   NOTE: Canonical styling with soft glow filter is defined in
+   modules/04-bookmarks-sidebar.css. This basic fill rule is preserved here for
+   standalone modularity when Module 04 is not loaded.
    ============================================================================ */
 
 /* Bookmarked star icon — accent color */

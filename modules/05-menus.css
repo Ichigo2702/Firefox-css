@@ -121,6 +121,9 @@ panel[type="arrow"][animate] {
    BOOKMARK EDITING POPUP (Star Button)
    ============================================================================
    Better bookmark editing dialog styling.
+   NOTE: Canonical styling for bookmarks edit panel and star button is maintained
+   in modules/04-bookmarks-sidebar.css. These rules are preserved here for
+   standalone modularity when Module 04 is not loaded.
    ============================================================================ */
 
 #editBookmarkPanel {

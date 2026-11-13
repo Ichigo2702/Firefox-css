@@ -81,6 +81,22 @@
      ----------------------------------------------------------------------- */
   --uc-scrollbar-thumb: color-mix(in srgb, currentColor 35%, transparent);
   --uc-scrollbar-track: transparent;
+
+  /* -- Bookmarks Toolbar & Sidebar -------------------------------------------
+     Configurable dimensions and presentation tokens for Module 04.
+     ----------------------------------------------------------------------- */
+  --uc-bm-toolbar-height: 40px;
+  --uc-bm-icon-size: 16px;
+  --uc-bm-item-padding-x: var(--uc-space-6);
+  --uc-bm-item-padding-y: var(--uc-space-2);
+  --uc-bm-text-max-width: 140px;
+  --uc-bm-icon-gap: var(--uc-space-6);
+  --uc-bm-popup-max-height: 80vh;
+  --uc-bm-popup-text-max-width: 300px;
+  --uc-bm-autohide-delay: 200ms;
+  --uc-bm-sidebar-row-height: 26px;
+  --uc-folder-icon-color: var(--uc-accent-color);
+  --uc-folder-icon-color-hover: var(--uc-accent-color-hover);
 }
 
 
@@ -268,6 +284,7 @@
     --uc-duration-micro: 0ms !important;
     --uc-duration-fast: 0ms !important;
     --uc-duration-normal: 0ms !important;
+    --uc-bm-autohide-delay: 0ms !important;
   }
   *,
   *::before,

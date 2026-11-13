@@ -16,9 +16,7 @@
    ============================================================================ */
 
 #PersonalToolbar {
-  --uc-bm-height: 20px;
-  --uc-bm-padding: var(--uc-space-4);
-  --uc-autohide-delay: 200ms;
+  --uc-autohide-delay: var(--uc-bm-autohide-delay, 200ms);
 
   max-height: 0 !important;
   min-height: 0 !important;
@@ -35,7 +33,7 @@
 
 /* Show on hover over entire toolbar area */
 #navigator-toolbox:hover > #PersonalToolbar {
-  max-height: 40px !important;
+  max-height: var(--uc-bm-toolbar-height) !important;
   opacity: 1;
   transform: translateY(0);
   border-bottom-color: var(--uc-separator-color) !important;
@@ -45,7 +43,7 @@
 /* Prevent hiding while interacting with bookmark menus */
 #PersonalToolbar:focus-within,
 #PersonalToolbar:has([open="true"]) {
-  max-height: 40px !important;
+  max-height: var(--uc-bm-toolbar-height) !important;
   opacity: 1;
   transform: translateY(0);
   border-bottom-color: var(--uc-separator-color) !important;
@@ -59,6 +57,13 @@
   transform: none !important;
   border-bottom-color: var(--uc-separator-color) !important;
   transition-delay: 0ms !important;
+}
+
+/* Accessibility: Zero transition delay when reduced motion is preferred */
+@media (prefers-reduced-motion: reduce) {
+  #PersonalToolbar {
+    transition-delay: 0ms !important;
+  }
 }
 
 
@@ -82,7 +87,7 @@
 /* Bookmark toolbar items */
 #PersonalToolbar .bookmark-item {
   border-radius: var(--uc-radius-buttons) !important;
-  padding: var(--uc-space-2) var(--uc-space-6) !important;
+  padding: var(--uc-bm-item-padding-y) var(--uc-bm-item-padding-x) !important;
   transition:
     background-color var(--uc-duration-micro) var(--uc-ease-standard),
     transform var(--uc-duration-micro) var(--uc-ease-standard) !important;
@@ -112,7 +117,7 @@
 }
 
 #PersonalToolbar .bookmark-item > .toolbarbutton-text {
-  max-width: 140px !important;
+  max-width: var(--uc-bm-text-max-width) !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
 }
@@ -156,7 +161,7 @@
   border: 1px solid var(--uc-separator-color) !important;
   scrollbar-width: thin !important;
   scrollbar-color: var(--uc-separator-color) transparent !important;
-  max-height: 80vh !important;
+  max-height: var(--uc-bm-popup-max-height) !important;
 }
 
 #PlacesToolbarItems menupopup .bookmark-item,
@@ -208,6 +213,9 @@
    BOOKMARKS — Edit Panel & Star Button
    ============================================================================
    Enhanced styling for bookmark star button and edit bookmark dialog.
+   NOTE: Module 04 contains the canonical, fully-featured definitions for these
+   components (including soft glow filters). Overlapping rules in 05-menus.css
+   and 09-extras.css are retained for standalone modularity.
    ============================================================================ */
 
 #editBookmarkPanel {
@@ -396,7 +404,7 @@
 
 /* Bookmarks places tree row height, rounded hover, and selection */
 .sidebar-placesTree treechildren::-moz-tree-row {
-  min-height: 26px !important;
+  min-height: var(--uc-bm-sidebar-row-height) !important;
   border-radius: var(--uc-radius-buttons) !important;
   margin-block: 1px !important;
 }
