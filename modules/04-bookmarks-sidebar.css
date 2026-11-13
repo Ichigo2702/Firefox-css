@@ -469,3 +469,21 @@
 .sidebar-placesTree treechildren::-moz-tree-image(container) {
   fill: var(--uc-folder-icon-color) !important;
 }
+
+/* Scoped Bookmarks Sidebar Hierarchy & Polish */
+#sidebar-box[sidebarcommand*="bookmarks"] .sidebar-placesTree treechildren::-moz-tree-cell-text(container) {
+  font-weight: 600 !important;
+}
+
+#sidebar-box[sidebarcommand*="bookmarks"] .sidebar-placesTree treechildren::-moz-tree-indentation {
+  width: 16px !important;
+}
+
+#sidebar-box[sidebarcommand*="bookmarks"] .sidebar-placesTree treechildren::-moz-tree-image {
+  width: var(--uc-bm-icon-size) !important;
+  height: var(--uc-bm-icon-size) !important;
+}
+
+#sidebar-box[sidebarcommand*="bookmarks"] #search-box::placeholder {
+  color: color-mix(in srgb, currentColor 45%, transparent) !important;
+}
