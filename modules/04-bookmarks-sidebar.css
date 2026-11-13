@@ -104,11 +104,26 @@
   transform: scale(0.98) !important;
 }
 
-/* Folder icons — accent color tinted */
+/* Folder icons — state-aware accent tinted */
 #PersonalToolbar .bookmark-item[container="true"] > .toolbarbutton-icon,
-#PersonalToolbar .bookmark-item[type="menu"] > .toolbarbutton-icon,
-#PlacesToolbarItems menupopup .bookmark-item[container="true"] > .menu-iconic-left > .menu-iconic-icon {
-  fill: var(--uc-accent-color) !important;
+#PersonalToolbar .bookmark-item[type="menu"] > .toolbarbutton-icon {
+  fill: var(--uc-folder-icon-color) !important;
+  transition: fill var(--uc-duration-micro) var(--uc-ease-standard) !important;
+}
+
+#PersonalToolbar .bookmark-item[container="true"]:hover > .toolbarbutton-icon,
+#PersonalToolbar .bookmark-item[type="menu"]:hover > .toolbarbutton-icon {
+  fill: var(--uc-folder-icon-color-hover) !important;
+}
+
+#PlacesToolbarItems menupopup .bookmark-item[container="true"] > .menu-iconic-left > .menu-iconic-icon,
+#BMB_bookmarksPopup .bookmark-item[container="true"] > .menu-iconic-left > .menu-iconic-icon {
+  fill: var(--uc-folder-icon-color) !important;
+}
+
+#PlacesToolbarItems menupopup .bookmark-item[container="true"]:is(:hover, [_moz-menuactive="true"]) > .menu-iconic-left > .menu-iconic-icon,
+#BMB_bookmarksPopup .bookmark-item[container="true"]:is(:hover, [_moz-menuactive="true"]) > .menu-iconic-left > .menu-iconic-icon {
+  fill: var(--uc-folder-icon-color-hover) !important;
 }
 
 /* Favicon spacing and smart text truncation */
@@ -422,5 +437,5 @@
 }
 
 .sidebar-placesTree treechildren::-moz-tree-image(container) {
-  fill: var(--uc-accent-color) !important;
+  fill: var(--uc-folder-icon-color) !important;
 }
