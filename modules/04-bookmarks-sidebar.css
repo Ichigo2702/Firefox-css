@@ -231,6 +231,7 @@
 #PlacesToolbarItems menupopup .bookmark-item,
 #BMB_bookmarksPopup .bookmark-item {
   border-radius: var(--uc-radius-buttons) !important;
+  margin-inline: 0 !important;
   padding-block: var(--uc-space-6) !important;
   transition: background-color var(--uc-duration-micro) var(--uc-ease-standard) !important;
 }
@@ -285,9 +286,24 @@
   appearance: none !important;
   border: none !important;
   height: 1px !important;
-  background-color: var(--uc-separator-color) !important;
-  margin: var(--uc-space-4) var(--uc-space-6) !important;
+  background-color: color-mix(in srgb, currentColor 12%, transparent) !important;
+  margin: var(--uc-space-4) var(--uc-space-4) !important;
   padding: 0 !important;
+}
+
+/* Muted "Open All in Tabs" footer action */
+#PlacesToolbarItems menupopup .openintabs-menuitem,
+#BMB_bookmarksPopup .openintabs-menuitem {
+  border-radius: var(--uc-radius-buttons) !important;
+  margin-inline: 0 !important;
+  font-size: var(--uc-font-sm) !important;
+  color: color-mix(in srgb, currentColor 72%, transparent) !important;
+}
+
+#PlacesToolbarItems menupopup .openintabs-menuitem:is(:hover, [_moz-menuactive="true"]),
+#BMB_bookmarksPopup .openintabs-menuitem:is(:hover, [_moz-menuactive="true"]) {
+  color: var(--uc-accent-color) !important;
+  background-color: color-mix(in srgb, var(--uc-accent-color) 12%, transparent) !important;
 }
 
 /* Submenu chevron indicators & cascading folders */

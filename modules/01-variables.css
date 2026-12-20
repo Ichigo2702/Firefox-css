@@ -92,7 +92,7 @@
   --uc-bm-text-max-width: 140px;
   --uc-bm-icon-gap: var(--uc-space-6);
   --uc-bm-popup-max-height: 80vh;
-  --uc-bm-popup-text-max-width: 300px;
+  --uc-bm-popup-text-max-width: 260px;
   --uc-bm-autohide-delay: 200ms;
   --uc-bm-sidebar-row-height: 26px;
   --uc-folder-icon-color: var(--uc-accent-color);
