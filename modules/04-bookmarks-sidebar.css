@@ -134,6 +134,20 @@
   transition: margin-inline-end var(--uc-duration-fast) var(--uc-ease-standard) !important;
 }
 
+/* Icon-only bookmarks: center icon symmetrically with no trailing text gap */
+#PersonalToolbar .bookmark-item[label=""] {
+  padding: var(--uc-space-4) !important;
+  justify-content: center !important;
+}
+
+#PersonalToolbar .bookmark-item[label=""] > .toolbarbutton-icon {
+  margin-inline-end: 0 !important;
+}
+
+#PersonalToolbar .bookmark-item[label=""] > .toolbarbutton-text {
+  display: none !important;
+}
+
 #PersonalToolbar .bookmark-item > .toolbarbutton-text {
   max-width: var(--uc-bm-text-max-width) !important;
   overflow: hidden !important;
