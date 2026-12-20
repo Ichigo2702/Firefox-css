@@ -95,8 +95,20 @@
   --uc-bm-popup-text-max-width: 260px;
   --uc-bm-autohide-delay: 200ms;
   --uc-bm-sidebar-row-height: 26px;
-  --uc-folder-icon-color: var(--uc-accent-color);
-  --uc-folder-icon-color-hover: var(--uc-accent-color-hover);
+  --uc-bm-accent-color: var(
+    --lwt-tab-line-color,
+    color-mix(
+      in srgb,
+      var(--lwt-accent-color, var(--toolbox-background-color, currentColor)) 35%,
+      var(--toolbar-text-color, var(--toolbox-text-color, var(--lwt-text-color, currentColor)))
+    )
+  );
+  --uc-folder-icon-color: var(--uc-bm-accent-color);
+  --uc-folder-icon-color-hover: color-mix(
+    in srgb,
+    var(--uc-bm-accent-color) 65%,
+    var(--toolbar-text-color, var(--toolbox-text-color, var(--lwt-text-color, currentColor)))
+  );
 }
 
 
