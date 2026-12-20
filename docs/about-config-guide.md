@@ -3,7 +3,7 @@
 Recommended `about:config` tweaks for the best experience with this theme.
 
 > [!TIP]
-> If you run `./install.sh`, the required `toolkit.legacyUserProfileCustomizations.stylesheets` preference is added automatically to your `user.js` file.
+> If you run `.\install.ps1` (Windows) or `./install.sh` (Linux/macOS), `toolkit.legacyUserProfileCustomizations.stylesheets` is added automatically to your `user.js` file.
 
 ---
 
@@ -81,6 +81,6 @@ Recommended `about:config` tweaks for the best experience with this theme.
 
 | Setting | Default | Recommended | Why | Side Effects |
 |---|---|---|---|---|
-| Use System theme | - | **Yes** | Adapts seamlessly with system accent colors and dark/light modes | Custom themes may override colors |
+| Any Firefox theme (Light / Dark / WebExtension) | - | **Yes** | Popups, menus, panels, tooltips, find bar, and folder accents follow the active theme automatically via `--uc-theme-*` tokens | Custom theme `tab_line` overrides the derived folder accent |
 
-To set: Go to `about:addons` → **Themes** → Enable **"System theme — auto"**
+To set: Go to `about:addons` → **Themes** and pick **System theme — auto**, **Light**, **Dark**, or any WebExtension theme (e.g. Pine).

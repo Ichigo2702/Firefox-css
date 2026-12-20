@@ -8,7 +8,10 @@ Features that are recently implemented, planned, skipped, or intentionally omitt
 
 | Feature | Module | Status | Notes |
 |---|---|---|---|
-| **Automated Installer** | `install.sh` | **Completed** | Auto-detects profile, creates symlinks, enables `user.js` |
+| **Automated Installer** | `install.ps1`, `install.sh` | **Completed** | Auto-detects profile, creates symlink/junction, enables `user.js` |
+| **Dynamic Theme Matching** | `01-variables`, `04-bookmarks-sidebar`, `05-menus`, `06-contextmenu` | **Completed** | Shared `--uc-theme-*` tokens bind popups, panels, tooltips, find bar, context menus, and folder accents to the active Firefox theme |
+| **Firefox 162+ Variable Contract** | `01-variables`, `04-bookmarks-sidebar`, `05-menus`, `06-contextmenu` | **Completed** | Updated to `--panel-background-color`, `--panel-text-color`, `--toolbar-background-color`, `--toolbox-background-color`, and `::part(content)` with legacy fallbacks |
+| **Bookmark Icon & Popup Polish** | `04-bookmarks-sidebar` | **Completed** | Centered icon-only hover highlights, dropdown folder icon & chevron tinting, active-parent accent bar, `4px` nested submenu gap, and muted `Open All in Tabs` footer |
 | **Linux/Wayland Hardening** | `04-bookmarks-sidebar`, `05-menus`, `06-contextmenu` | **Completed** | Fixed square native window backing/shadow artifacts on popups |
 | **Tab Audio Playing Equalizer** | `03-tabs-urlbar` | **Completed** | GPU-composited 3-bar pulse on soundplaying tabs |
 | **Container Tab Indicators** | `03-tabs-urlbar` | **Completed** | Centered bottom pill indicator replacing harsh top line |
