@@ -19,10 +19,10 @@
 @import url("modules/04-bookmarks-sidebar.css");
 
 /* Panels, popups, downloads, tooltips, find bar */
-/* @import url("modules/05-menus.css"); */
+@import url("modules/05-menus.css");
 
 /* Context menu cleanup & styling */
-/* @import url("modules/06-contextmenu.css"); */
+@import url("modules/06-contextmenu.css");
 
 /* Fullscreen, scrollbars, PiP, Ctrl+Tab, extras */
 /* @import url("modules/09-extras.css"); */
