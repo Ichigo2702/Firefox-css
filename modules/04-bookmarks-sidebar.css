@@ -192,48 +192,64 @@
   box-shadow: none !important;
   padding: 0 !important;
   --panel-shadow: none !important;
+  --panel-box-shadow: none !important;
+  --panel-box-shadow-margin: 0px !important;
   --panel-border-radius: var(--uc-radius-menus) !important;
-  --panel-background: var(--lwt-accent-color, var(--arrowpanel-background, Menu)) !important;
-  --panel-color: var(--toolbar-color, var(--lwt-text-color, var(--arrowpanel-color, MenuText))) !important;
-  --panel-border-color: color-mix(in srgb, currentColor 16%, transparent) !important;
+  --panel-padding: var(--uc-space-4) !important;
+  --panel-background-color: var(--lwt-accent-color, var(--toolbox-background-color, Menu)) !important;
+  --panel-background: var(--panel-background-color) !important;
+  --panel-text-color: var(--toolbar-text-color, var(--toolbox-text-color, var(--lwt-text-color, MenuText))) !important;
+  --panel-color: var(--panel-text-color) !important;
+  --panel-border-color: color-mix(in srgb, var(--panel-text-color) 16%, transparent) !important;
 }
 
 #PlacesToolbarItems menupopup::part(content),
 #BMB_bookmarksPopup::part(content),
 #PlacesToolbarItems menupopup .menupopup-arrowscrollbox,
 #BMB_bookmarksPopup .menupopup-arrowscrollbox {
-  background-color: var(--lwt-accent-color, var(--arrowpanel-background, Menu)) !important;
+  background-color: var(--panel-background-color) !important;
   background-image: linear-gradient(
-    var(--toolbar-bgcolor, transparent),
-    var(--toolbar-bgcolor, transparent)
+    var(--toolbar-background-color, var(--toolbar-bgcolor, transparent)),
+    var(--toolbar-background-color, var(--toolbar-bgcolor, transparent))
   ) !important;
-  color: var(--toolbar-color, var(--lwt-text-color, var(--arrowpanel-color, MenuText))) !important;
+  color: var(--panel-text-color) !important;
   border-radius: var(--uc-radius-menus) !important;
   padding: var(--uc-space-4) !important;
   box-shadow: none !important;
-  border: 1px solid color-mix(in srgb, currentColor 14%, transparent) !important;
+  border: 1px solid var(--panel-border-color) !important;
   scrollbar-width: thin !important;
   scrollbar-color: color-mix(in srgb, currentColor 28%, transparent) transparent !important;
   max-height: var(--uc-bm-popup-max-height) !important;
 }
 
 /* Visual separation & subtle elevation for cascading subfolder popups */
+#PlacesToolbarItems menupopup menupopup,
+#BMB_bookmarksPopup menupopup {
+  --panel-background-color: color-mix(
+    in srgb,
+    var(--lwt-accent-color, var(--toolbox-background-color, Menu)) 92%,
+    var(--toolbar-text-color, var(--toolbox-text-color, var(--lwt-text-color, MenuText))) 8%
+  ) !important;
+  --panel-background: var(--panel-background-color) !important;
+  --panel-border-color: color-mix(in srgb, var(--panel-text-color) 22%, transparent) !important;
+  --panel-box-shadow-margin: 4px !important;
+}
+
 #PlacesToolbarItems menupopup menupopup::part(content),
 #BMB_bookmarksPopup menupopup::part(content),
 #PlacesToolbarItems menupopup menupopup .menupopup-arrowscrollbox,
 #BMB_bookmarksPopup menupopup .menupopup-arrowscrollbox {
-  margin-inline: var(--uc-space-4) !important;
-  background-color: var(--lwt-accent-color, var(--arrowpanel-background, Menu)) !important;
+  background-color: var(--panel-background-color) !important;
   background-image:
     linear-gradient(
-      color-mix(in srgb, currentColor 7%, transparent),
-      color-mix(in srgb, currentColor 7%, transparent)
+      color-mix(in srgb, var(--panel-text-color) 6%, transparent),
+      color-mix(in srgb, var(--panel-text-color) 6%, transparent)
     ),
     linear-gradient(
-      var(--toolbar-bgcolor, transparent),
-      var(--toolbar-bgcolor, transparent)
+      var(--toolbar-background-color, var(--toolbar-bgcolor, transparent)),
+      var(--toolbar-background-color, var(--toolbar-bgcolor, transparent))
     ) !important;
-  border-color: color-mix(in srgb, currentColor 18%, transparent) !important;
+  border-color: var(--panel-border-color) !important;
 }
 
 #PlacesToolbarItems menupopup .bookmark-item,
