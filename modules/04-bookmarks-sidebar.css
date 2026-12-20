@@ -193,16 +193,21 @@
   padding: 0 !important;
   --panel-shadow: none !important;
   --panel-border-radius: var(--uc-radius-menus) !important;
+  --panel-background: var(--lwt-accent-color, var(--arrowpanel-background, Menu)) !important;
+  --panel-color: var(--toolbar-color, var(--lwt-text-color, var(--arrowpanel-color, MenuText))) !important;
+  --panel-border-color: color-mix(in srgb, currentColor 16%, transparent) !important;
 }
 
+#PlacesToolbarItems menupopup::part(content),
+#BMB_bookmarksPopup::part(content),
 #PlacesToolbarItems menupopup .menupopup-arrowscrollbox,
 #BMB_bookmarksPopup .menupopup-arrowscrollbox {
-  background-color: color-mix(
-    in srgb,
-    var(--toolbar-bgcolor, var(--lwt-accent-color, var(--arrowpanel-background, Menu))) 96%,
-    var(--arrowpanel-background, Menu)
+  background-color: var(--lwt-accent-color, var(--arrowpanel-background, Menu)) !important;
+  background-image: linear-gradient(
+    var(--toolbar-bgcolor, transparent),
+    var(--toolbar-bgcolor, transparent)
   ) !important;
-  color: var(--toolbar-color, var(--arrowpanel-color, MenuText)) !important;
+  color: var(--toolbar-color, var(--lwt-text-color, var(--arrowpanel-color, MenuText))) !important;
   border-radius: var(--uc-radius-menus) !important;
   padding: var(--uc-space-4) !important;
   box-shadow: none !important;
@@ -213,18 +218,21 @@
 }
 
 /* Visual separation & subtle elevation for cascading subfolder popups */
-#PlacesToolbarItems menupopup menupopup,
-#BMB_bookmarksPopup menupopup {
-  margin-inline: var(--uc-space-4) !important;
-}
-
+#PlacesToolbarItems menupopup menupopup::part(content),
+#BMB_bookmarksPopup menupopup::part(content),
 #PlacesToolbarItems menupopup menupopup .menupopup-arrowscrollbox,
 #BMB_bookmarksPopup menupopup .menupopup-arrowscrollbox {
-  background-color: color-mix(
-    in srgb,
-    var(--toolbar-bgcolor, var(--lwt-accent-color, var(--arrowpanel-background, Menu))) 92%,
-    currentColor 6%
-  ) !important;
+  margin-inline: var(--uc-space-4) !important;
+  background-color: var(--lwt-accent-color, var(--arrowpanel-background, Menu)) !important;
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, currentColor 7%, transparent),
+      color-mix(in srgb, currentColor 7%, transparent)
+    ),
+    linear-gradient(
+      var(--toolbar-bgcolor, transparent),
+      var(--toolbar-bgcolor, transparent)
+    ) !important;
   border-color: color-mix(in srgb, currentColor 18%, transparent) !important;
 }
 
