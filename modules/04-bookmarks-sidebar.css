@@ -116,13 +116,22 @@
   fill: var(--uc-folder-icon-color-hover) !important;
 }
 
+#PlacesToolbarItems menupopup .bookmark-item[container="true"],
+#BMB_bookmarksPopup .bookmark-item[container="true"],
+#PlacesToolbarItems menupopup .bookmark-item[container="true"] > .menu-icon,
+#BMB_bookmarksPopup .bookmark-item[container="true"] > .menu-icon,
 #PlacesToolbarItems menupopup .bookmark-item[container="true"] > .menu-iconic-left > .menu-iconic-icon,
 #BMB_bookmarksPopup .bookmark-item[container="true"] > .menu-iconic-left > .menu-iconic-icon {
   fill: var(--uc-folder-icon-color) !important;
+  -moz-context-properties: fill, fill-opacity, stroke !important;
 }
 
-#PlacesToolbarItems menupopup .bookmark-item[container="true"]:is(:hover, [_moz-menuactive="true"]) > .menu-iconic-left > .menu-iconic-icon,
-#BMB_bookmarksPopup .bookmark-item[container="true"]:is(:hover, [_moz-menuactive="true"]) > .menu-iconic-left > .menu-iconic-icon {
+#PlacesToolbarItems menupopup .bookmark-item[container="true"]:is(:hover, [open="true"], [_moz-menuactive="true"]),
+#BMB_bookmarksPopup .bookmark-item[container="true"]:is(:hover, [open="true"], [_moz-menuactive="true"]),
+#PlacesToolbarItems menupopup .bookmark-item[container="true"]:is(:hover, [open="true"], [_moz-menuactive="true"]) > .menu-icon,
+#BMB_bookmarksPopup .bookmark-item[container="true"]:is(:hover, [open="true"], [_moz-menuactive="true"]) > .menu-icon,
+#PlacesToolbarItems menupopup .bookmark-item[container="true"]:is(:hover, [open="true"], [_moz-menuactive="true"]) > .menu-iconic-left > .menu-iconic-icon,
+#BMB_bookmarksPopup .bookmark-item[container="true"]:is(:hover, [open="true"], [_moz-menuactive="true"]) > .menu-iconic-left > .menu-iconic-icon {
   fill: var(--uc-folder-icon-color-hover) !important;
 }
 
@@ -236,6 +245,13 @@
   background-color: var(--uc-hover-bg-strong) !important;
 }
 
+/* Clear highlight on the parent folder while its submenu is open */
+#PlacesToolbarItems menupopup menu.bookmark-item:is([open="true"], [_moz-menuactive="true"]),
+#BMB_bookmarksPopup menu.bookmark-item:is([open="true"], [_moz-menuactive="true"]) {
+  background-color: color-mix(in srgb, var(--uc-accent-color) 16%, transparent) !important;
+  box-shadow: inset 2px 0 0 var(--uc-accent-color) !important;
+}
+
 /* Icon sizing and alignment in folder dropdown menus */
 #PlacesToolbarItems menupopup .bookmark-item .menu-iconic-icon,
 #BMB_bookmarksPopup .bookmark-item .menu-iconic-icon {
@@ -276,17 +292,25 @@
 
 /* Submenu chevron indicators & cascading folders */
 #PlacesToolbarItems menupopup menu > .menu-right,
-#BMB_bookmarksPopup menu > .menu-right {
+#BMB_bookmarksPopup menu > .menu-right,
+#PlacesToolbarItems menupopup menu > .menu-right image,
+#BMB_bookmarksPopup menu > .menu-right image {
   fill: currentColor !important;
+  color: inherit !important;
   opacity: 0.7 !important;
   margin-inline-end: var(--uc-space-4) !important;
-  transition: opacity var(--uc-duration-micro) var(--uc-ease-standard) !important;
+  transition:
+    opacity var(--uc-duration-micro) var(--uc-ease-standard),
+    fill var(--uc-duration-micro) var(--uc-ease-standard) !important;
 }
 
-#PlacesToolbarItems menupopup menu:is(:hover, [_moz-menuactive="true"]) > .menu-right,
-#BMB_bookmarksPopup menu:is(:hover, [_moz-menuactive="true"]) > .menu-right {
+#PlacesToolbarItems menupopup menu:is(:hover, [open="true"], [_moz-menuactive="true"]) > .menu-right,
+#BMB_bookmarksPopup menu:is(:hover, [open="true"], [_moz-menuactive="true"]) > .menu-right,
+#PlacesToolbarItems menupopup menu:is(:hover, [open="true"], [_moz-menuactive="true"]) > .menu-right image,
+#BMB_bookmarksPopup menu:is(:hover, [open="true"], [_moz-menuactive="true"]) > .menu-right image {
   opacity: 1 !important;
   fill: var(--uc-accent-color) !important;
+  color: var(--uc-accent-color) !important;
 }
 
 
