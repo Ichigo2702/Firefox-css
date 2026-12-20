@@ -17,13 +17,24 @@
 /* Rounded panels with subtle modern border and zero square artifacts */
 panel[type="arrow"] {
   --panel-shadow: none !important;
+  --panel-box-shadow: none !important;
+  --panel-background-color: var(--uc-theme-surface) !important;
+  --panel-background: var(--panel-background-color) !important;
+  --panel-text-color: var(--uc-theme-fg) !important;
+  --panel-color: var(--panel-text-color) !important;
+  --panel-border-color: var(--uc-theme-border) !important;
 }
 
 panel[type="arrow"]::part(content) {
   border-radius: var(--uc-radius-panels) !important;
   box-shadow: none !important;
-  border: 1px solid var(--uc-separator-color) !important;
-  background-color: var(--uc-acrylic-bg) !important;
+  border: 1px solid var(--uc-theme-border) !important;
+  background-color: var(--uc-theme-surface) !important;
+  background-image: linear-gradient(
+    var(--uc-theme-surface-overlay),
+    var(--uc-theme-surface-overlay)
+  ) !important;
+  color: var(--uc-theme-fg) !important;
 }
 
 /* Panel open animation — GPU-accelerated scale in */
@@ -201,7 +212,7 @@ panel[type="arrow"][animate] {
 
 .downloadProgress > .progress-bar {
   border-radius: 4px !important;
-  background-color: var(--uc-accent-color) !important;
+  background-color: var(--uc-theme-accent) !important;
   transition: width var(--uc-duration-normal) var(--uc-ease-standard) !important;
 }
 
@@ -230,9 +241,13 @@ panel[type="arrow"][animate] {
 tooltip {
   -moz-default-appearance: none !important;
   appearance: none !important;
-  background-color: var(--arrowpanel-background, Menu) !important;
-  color: var(--arrowpanel-color, MenuText) !important;
-  border: 1px solid var(--uc-acrylic-border) !important;
+  background-color: var(--uc-theme-surface) !important;
+  background-image: linear-gradient(
+    var(--uc-theme-surface-overlay),
+    var(--uc-theme-surface-overlay)
+  ) !important;
+  color: var(--uc-theme-fg) !important;
+  border: 1px solid var(--uc-theme-border) !important;
   border-radius: var(--uc-radius-tooltips) !important;
   padding: var(--uc-space-6) var(--uc-space-12) !important;
   box-shadow: var(--uc-shadow-2) !important;
@@ -256,9 +271,15 @@ tooltip > description {
 
 findbar,
 .findbar-container {
+  background-color: var(--uc-theme-surface) !important;
+  background-image: linear-gradient(
+    var(--uc-theme-surface-overlay),
+    var(--uc-theme-surface-overlay)
+  ) !important;
+  color: var(--uc-theme-fg) !important;
   border-radius: var(--uc-radius-panels) !important;
   box-shadow: var(--uc-shadow-2) !important;
-  border: 1px solid var(--uc-acrylic-border) !important;
+  border: 1px solid var(--uc-theme-border) !important;
   margin: var(--uc-space-8) var(--uc-space-16) !important;
   padding: var(--uc-space-4) var(--uc-space-8) !important;
   animation: uc-slide-up var(--uc-duration-fast) var(--uc-ease-decelerate) !important;
