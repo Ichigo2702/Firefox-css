@@ -188,13 +188,35 @@
 
 #PlacesToolbarItems menupopup .menupopup-arrowscrollbox,
 #BMB_bookmarksPopup .menupopup-arrowscrollbox {
+  background-color: color-mix(
+    in srgb,
+    var(--toolbar-bgcolor, var(--lwt-accent-color, var(--arrowpanel-background, Menu))) 96%,
+    var(--arrowpanel-background, Menu)
+  ) !important;
+  color: var(--toolbar-color, var(--arrowpanel-color, MenuText)) !important;
   border-radius: var(--uc-radius-menus) !important;
   padding: var(--uc-space-4) !important;
   box-shadow: none !important;
-  border: 1px solid var(--uc-separator-color) !important;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent) !important;
   scrollbar-width: thin !important;
-  scrollbar-color: var(--uc-separator-color) transparent !important;
+  scrollbar-color: color-mix(in srgb, currentColor 28%, transparent) transparent !important;
   max-height: var(--uc-bm-popup-max-height) !important;
+}
+
+/* Visual separation & subtle elevation for cascading subfolder popups */
+#PlacesToolbarItems menupopup menupopup,
+#BMB_bookmarksPopup menupopup {
+  margin-inline: var(--uc-space-4) !important;
+}
+
+#PlacesToolbarItems menupopup menupopup .menupopup-arrowscrollbox,
+#BMB_bookmarksPopup menupopup .menupopup-arrowscrollbox {
+  background-color: color-mix(
+    in srgb,
+    var(--toolbar-bgcolor, var(--lwt-accent-color, var(--arrowpanel-background, Menu))) 92%,
+    currentColor 6%
+  ) !important;
+  border-color: color-mix(in srgb, currentColor 18%, transparent) !important;
 }
 
 #PlacesToolbarItems menupopup .bookmark-item,
