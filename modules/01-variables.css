@@ -95,20 +95,18 @@
   --uc-bm-popup-text-max-width: 260px;
   --uc-bm-autohide-delay: 200ms;
   --uc-bm-sidebar-row-height: 26px;
-  --uc-bm-accent-color: var(
+  /* Shared dynamic accent & surface tokens derived from the active Firefox theme */
+  --uc-theme-surface: var(--lwt-accent-color, var(--toolbox-background-color, Menu));
+  --uc-theme-surface-overlay: var(--toolbar-background-color, var(--toolbar-bgcolor, transparent));
+  --uc-theme-fg: var(--toolbar-text-color, var(--toolbox-text-color, var(--lwt-text-color, MenuText)));
+  --uc-theme-border: color-mix(in srgb, var(--uc-theme-fg) 16%, transparent);
+  --uc-theme-accent: var(
     --lwt-tab-line-color,
-    color-mix(
-      in srgb,
-      var(--lwt-accent-color, var(--toolbox-background-color, currentColor)) 35%,
-      var(--toolbar-text-color, var(--toolbox-text-color, var(--lwt-text-color, currentColor)))
-    )
+    color-mix(in srgb, var(--uc-theme-surface) 35%, var(--uc-theme-fg))
   );
-  --uc-folder-icon-color: var(--uc-bm-accent-color);
-  --uc-folder-icon-color-hover: color-mix(
-    in srgb,
-    var(--uc-bm-accent-color) 65%,
-    var(--toolbar-text-color, var(--toolbox-text-color, var(--lwt-text-color, currentColor)))
-  );
+  --uc-bm-accent-color: var(--uc-theme-accent);
+  --uc-folder-icon-color: var(--uc-theme-accent);
+  --uc-folder-icon-color-hover: color-mix(in srgb, var(--uc-theme-accent) 65%, var(--uc-theme-fg));
 }
 
 
@@ -153,9 +151,9 @@
   --uc-font-lg: 16px;
 
   /* -- Acrylic / Transparency ----------------------------------------------- */
-  --uc-acrylic-bg: color-mix(in srgb, var(--arrowpanel-background, Menu) 78%, transparent);
-  --uc-acrylic-bg-hover: color-mix(in srgb, var(--arrowpanel-background, Menu) 88%, transparent);
-  --uc-acrylic-border: transparent;
+  --uc-acrylic-bg: color-mix(in srgb, var(--uc-theme-surface) 92%, var(--uc-theme-fg) 4%);
+  --uc-acrylic-bg-hover: color-mix(in srgb, var(--uc-theme-surface) 88%, var(--uc-theme-fg) 8%);
+  --uc-acrylic-border: var(--uc-theme-border);
 
   /* -- Common Colors (derived from Firefox native vars) --------------------- */
   --uc-hover-bg: color-mix(in srgb, currentColor 8%, transparent);
@@ -273,9 +271,9 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --uc-shadow-opacity: 0.24;
-    --uc-acrylic-bg: color-mix(in srgb, var(--arrowpanel-background, Menu) 72%, transparent);
-    --uc-acrylic-bg-hover: color-mix(in srgb, var(--arrowpanel-background, Menu) 82%, transparent);
-    --uc-acrylic-border: transparent;
+    --uc-acrylic-bg: color-mix(in srgb, var(--uc-theme-surface) 94%, var(--uc-theme-fg) 3%);
+    --uc-acrylic-bg-hover: color-mix(in srgb, var(--uc-theme-surface) 88%, var(--uc-theme-fg) 7%);
+    --uc-acrylic-border: var(--uc-theme-border);
     --uc-hover-bg: color-mix(in srgb, currentColor 10%, transparent);
     --uc-hover-bg-strong: color-mix(in srgb, currentColor 15%, transparent);
     --uc-active-bg: color-mix(in srgb, currentColor 20%, transparent);
