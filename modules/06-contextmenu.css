@@ -50,26 +50,19 @@ menupopup::part(content),
   border: 1px solid var(--panel-border-color) !important;
 }
 
-/* Visual separation & subtle elevation for nested context submenus */
+/* Visual separation for nested context submenus */
 menupopup menupopup {
-  --panel-background-color: color-mix(in srgb, var(--uc-theme-surface) 92%, var(--uc-theme-fg) 8%) !important;
-  --panel-background: var(--panel-background-color) !important;
-  --panel-border-color: color-mix(in srgb, var(--uc-theme-fg) 22%, transparent) !important;
+  --panel-border-color: color-mix(in srgb, var(--uc-theme-fg) 20%, transparent) !important;
   --panel-box-shadow-margin: 4px !important;
 }
 
 menupopup menupopup::part(content),
 menupopup menupopup .menupopup-arrowscrollbox {
   background-color: var(--panel-background-color) !important;
-  background-image:
-    linear-gradient(
-      color-mix(in srgb, var(--uc-theme-fg) 6%, transparent),
-      color-mix(in srgb, var(--uc-theme-fg) 6%, transparent)
-    ),
-    linear-gradient(
-      var(--uc-theme-surface-overlay),
-      var(--uc-theme-surface-overlay)
-    ) !important;
+  background-image: linear-gradient(
+    var(--uc-theme-surface-overlay),
+    var(--uc-theme-surface-overlay)
+  ) !important;
   border-color: var(--panel-border-color) !important;
 }
 
